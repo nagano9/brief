@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="teaser" content="Direksi perlu menetapkan evaluation harness, fallback routing, dan exit plan sebelum memperluas AI agent ke workflow produksi.">
+
+<title>Operasi &amp;amp; AI | LeaderBrief.id</title>
+<meta name="description" content="Edisi ini berhenti menilai kecanggihan model dan menetapkan operating model yang tahan terhadap tiga rilis frontier dalam 14 hari serta satu model yang tidak da">
+<meta name="google-site-verification" content="D_rAihSMsnXvLIIEMHCEGqosuxUua9czU0NmXbOWrp8">
+<link rel="canonical" href="https://leaderbrief.id/briefs/2026-12-03.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operasi &amp;amp; AI | LeaderBrief.id">
+<meta property="og:description" content="Edisi ini berhenti menilai kecanggihan model dan menetapkan operating model yang tahan terhadap tiga rilis frontier dalam 14 hari serta satu model yang tidak da">
+<meta property="og:url" content="https://leaderbrief.id/briefs/2026-12-03.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#101510">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#ffffff;
+  --fg:#191919;
+  --muted:#6b6b6b;
+  --faint:#9a9a9a;
+  --accent:#1a8917;
+  --accent-soft:rgba(26,137,23,.07);
+  --line:#e8e8e8;
+  --line-strong:#d6d6d6;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121212; --fg:#e6e6e6; --muted:#9a9a9a; --faint:#7a7a7a;
+    --accent:#3ddc3d; --accent-soft:rgba(61,220,61,.08);
+    --line:#2a2a2a; --line-strong:#3a3a3a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121212; --fg:#e6e6e6; --muted:#9a9a9a; --faint:#7a7a7a;
+  --accent:#3ddc3d; --accent-soft:rgba(61,220,61,.08);
+  --line:#2a2a2a; --line-strong:#3a3a3a;
+}
+
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16.5px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:40px 24px 96px}
+
+.masthead{border-bottom:1px solid var(--line-strong);padding-bottom:20px;margin-bottom:34px}
+.masthead-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.masthead-name{font-family:var(--serif);font-size:29px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.masthead-name span{color:var(--accent)}
+.masthead-sub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+.masthead-date{text-align:right;font-size:13px;color:var(--muted)}
+.masthead-date b{display:block;color:var(--fg);font-size:14px;font-weight:600}
+
+.sec-kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:46px 0 14px}
+
+h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:28px 0 10px;line-height:1.3}
+
+.headline{margin:0 0 22px}
+.headline p{font-family:var(--serif);font-size:27px;line-height:1.32;font-weight:600;margin:0;color:var(--fg)}
+
+.lede{font-family:var(--serif);font-size:19px;line-height:1.68;color:var(--fg);margin:0 0 18px}
+
+.changes{list-style:none;padding:0;margin:0 0 14px}
+.changes li{padding:11px 0;border-top:1px solid var(--line)}
+.changes li:first-child{border-top:none}
+.changes b{color:var(--fg)}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+td{color:var(--fg)}
+td b,td strong{color:var(--fg);font-weight:600}
+
+.item{padding:34px 0;border-top:1px solid var(--line-strong)}
+.item:first-of-type{border-top:none;padding-top:6px}
+.item-head{display:flex;align-items:baseline;gap:14px}
+.item-num{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--accent);flex:none}
+.item-head h3{font-size:23px;margin:0;font-weight:600;line-height:1.25}
+.meta{margin:10px 0 2px;font-size:13px;color:var(--faint);line-height:1.6}
+.chip{color:inherit}
+.chip.sig-action{color:var(--accent);font-weight:600}
+.chip.sig-shift{color:var(--muted);font-weight:600}
+.chip.sig-signal{color:var(--faint);font-weight:600}
+
+.btl{margin:16px 0 18px;font-size:16.5px;line-height:1.7;color:var(--fg)}
+.btl b{display:block;color:var(--accent);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+
+.field{margin:0 0 14px}
+.fk{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.field p{margin:0;color:var(--fg)}
+.field p b,.field p strong{color:var(--fg);font-weight:600}
+
+.ev-fact{color:var(--accent);font-weight:600}
+.ev-inf{color:var(--muted);font-style:italic}
+.ev-unc{color:var(--muted)}
+.ev-rec{font-weight:600}
+
+.board{margin-top:4px}
+.board .sec-kicker{margin-top:26px}
+.board h3{font-size:19px}
+
+.foot{border-top:1px solid var(--line-strong);margin-top:52px;padding-top:18px}
+.foot .fk{color:var(--accent)}
+.foot p{font-size:13px;color:var(--muted);line-height:1.7}
+
+@media(max-width:640px){
+  .wrap{padding:20px 16px 56px}
+  .masthead-name{font-size:21px}
+  .masthead-date{font-size:13px}
+  .masthead-top{display:block}
+  .masthead-date{text-align:left;margin-top:12px}
+  .headline p{font-size:20px;line-height:1.35}
+  .lede{font-size:17px;line-height:1.6}
+  h3{font-size:19px}
+  .item-head{flex-wrap:wrap;row-gap:6px}
+  .item-head h3{font-size:19px}
+  .btl{font-size:15.5px}
+  .field p{font-size:15.5px}
+  table{font-size:12.5px}
+  th,td{padding:7px 8px}
+}
+/* --- layout 3 kolom: toc + konten + aside --- */
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr) 260px;gap:40px;max-width:1400px;margin:0 auto;padding:0 28px;align-items:start}
+.toc{position:sticky;top:32px;padding-top:40px;max-height:calc(100vh - 64px);overflow-y:auto}
+.toc .k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.toc a{display:block;font-size:13.5px;color:var(--muted);text-decoration:none;padding:5px 0;line-height:1.4}
+.toc a:hover{color:var(--accent)}
+.toc a.indent{padding-left:16px;font-size:12.5px;color:var(--faint);border-left:1px solid var(--line);margin-left:5px;padding-top:4px;padding-bottom:4px}
+.aside{position:sticky;top:32px;padding-top:40px}
+.aside .box{border-top:1px solid var(--line);padding-top:14px;margin-bottom:24px}
+.aside .k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.aside p{font-size:13.5px;color:var(--muted);margin:0 0 8px;line-height:1.6}
+.aside a{color:var(--accent);text-decoration:none}
+.aside strong{color:var(--fg);font-weight:600}
+.aside ul{list-style:none;margin:0;padding:0}
+.aside li{font-size:13.5px;color:var(--muted);line-height:1.55;padding:7px 0;border-top:1px solid var(--line)}
+.aside li:first-child{border-top:0}
+.toc-mobile{display:none;border:1px solid var(--line);border-radius:8px;margin:0 0 24px;overflow:hidden}
+.toc-mobile summary{padding:14px 16px;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer;list-style:none;user-select:none}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile[open] summary{border-bottom:1px solid var(--line)}
+.toc-mobile a{display:block;padding:9px 16px;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc-mobile a:last-child{border-bottom:none}
+.toc-mobile a.indent{padding-left:28px;font-size:13px;color:var(--faint)}
+@media(max-width:1120px){.layout{grid-template-columns:1fr;padding:0}.toc,.aside{display:none}.toc-mobile{display:block}}
+.edition-switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);padding:12px 0;margin:28px 0 10px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.edition-switch b{color:var(--fg);font-weight:600;margin-right:2px}
+.edition-switch a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+.edition-switch a:hover,.edition-switch a:focus-visible{border-bottom-color:var(--accent)}
+.edition-switch span{color:var(--faint)}
+.lensa{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.dek{font-family:var(--serif);font-size:22px;line-height:1.4;font-weight:500;margin:0 0 26px;color:var(--fg)}
+.decision-map{margin:0 0 28px;padding:0}
+.decision-map img{display:block;width:100%;border:1px solid var(--line);background:#fff;border-radius:4px}
+.decision-map figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.04em;line-height:1.45;color:var(--faint);margin:8px 0 0}
+.blk-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.seconds{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0 0 24px}
+.seconds ul{list-style:none;padding:0;margin:0 0 12px}
+.seconds li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.seconds li:first-child{border-top:none}
+.seconds .act{margin:0;font-size:15px}
+.coverage{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;margin:0 0 24px;background:var(--card)}
+.coverage ul{list-style:none;padding:0;margin:0}
+.coverage li{padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--muted)}
+.coverage li:first-of-type{border-top:none}
+.coverage b{color:var(--fg)}
+.boardq{border-left:3px solid var(--accent);padding:2px 0 2px 18px;margin:0 0 24px}
+.boardq p{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:0}
+.skip{margin:0 0 24px}
+.skip ul{list-style:none;padding:0;margin:0}
+.skip li{padding:5px 0;font-size:14.5px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="toc"><div class="k">On this page</div><a href="#sec-1">Executive Pulse</a><a href="#sec-2">Three Things That Changed</a><a href="#sec-3">Watchlist 5 Baris</a><a href="#sec-4">Leadership Posture</a><a href="#sec-5">Executive Heat Map</a><a href="#sec-6">Execution/AI Box</a></aside><details class="toc-mobile"><summary>Daftar isi</summary><a href="#sec-1">Executive Pulse</a><a href="#sec-2">Three Things That Changed</a><a href="#sec-3">Watchlist 5 Baris</a><a href="#sec-4">Leadership Posture</a><a href="#sec-5">Executive Heat Map</a><a href="#sec-6">Execution/AI Box</a></details>
+<div class="wrap">
+<header class="masthead"><div class="masthead-top"><div><div class="masthead-name">LeaderBrief<span>.id</span></div><div class="masthead-sub">Policy · Capital · Execution</div></div><div class="masthead-date"><span>Edisi</span><b>Kamis, 3 Desember 2026</b></div></div></header>
+<div class="lensa">Lensa hari ini: Operasi &amp; AI</div>
+<p class="dek">Edisi ini berhenti menilai kecanggihan model dan menetapkan operating model yang tahan terhadap tiga rilis frontier dalam 14 hari serta satu model yang tidak dapat diakses selama 19 hari.</p>
+<div class="coverage"><div class="blk-k">Basis coverage</div><ul><li><b>Coverage utama:</b> Operations &amp; Execution, dengan owner CEO, COO, CTO/CIO, dan transformation office.</li><li><b>Coverage sekunder:</b> Risk &amp; Resilience, dengan owner CRO, legal, dan audit committee.</li><li><b>Basis pemilihan:</b> Materi riset mencatat tiga rilis frontier dalam 14 hari, termasuk GPT-5.6, Grok 4.5, dan Gemini 3.5 Pro, serta satu model frontier yang tidak dapat diakses selama 19 hari. Keduanya mengubah beban evaluasi, fallback, dan kontrol eksekusi 30 sampai 90 hari.</li><li><b>Keputusan leader yang terdampak:</b> redesign evaluation harness dan exit clause, alokasi engineer untuk review agent, serta penetapan decision rights penggantian model, dengan horizon 30 sampai 90 hari.</li><li><b>Kenapa bukan coverage lain:</b> BI-Rate 6,00% dan defisit 2,85% sudah dibahas 23 dan 30 November tanpa perubahan angka; Danantara Rp225 triliun sudah dibahas 1 Desember; PLTS 100 GW sudah dibahas 24 November. Sinyal AI hari ini mengubah jadwal keputusan operasional, bukan sekadar sentimen pasar.</li></ul></div>
+<div class="seconds"><div class="blk-k">60 detik</div><ul><li>Tiga rilis frontier dalam 14 hari membuat setiap workflow yang bergantung pada satu model memiliki biaya evaluasi ulang yang belum dianggarkan.</li><li>Gangguan akses satu model selama 19 hari menunjukkan uptime SLA tidak cukup; fallback routing dan exit plan harus diuji dengan data produksi.</li><li>AI coding agent memindahkan bottleneck dari penulisan kode ke review dan pengujian, sehingga throughput delivery tidak otomatis naik.</li></ul><p class="act"><b>Aksi utama:</b> Owner: CTO/CIO bersama CRO. Horizon: 30 hari untuk evaluation harness, 60 hari untuk fallback routing, dan 90 hari untuk exit plan. Outcome: satu model card internal dan daftar workflow yang boleh memakai agent. Escalation trigger: rilis model baru yang mengubah output pada workflow produksi lebih dari 5 persen atau gangguan akses lebih dari 72 jam.</p></div>
+<div class="boardq"><div class="blk-k">Board Question</div><p>Apakah Direksi sudah menetapkan siapa yang berwenang menghentikan satu model dalam workflow produksi ketika evaluasi ulang tidak selesai dalam 14 hari, dan apakah model fallback sudah diuji dengan data produksi?</p></div>
+<div class="skip"><div class="blk-k">Jangan diulang dari kemarin</div><ul><li>BI-Rate 6,00%: keputusan 18 November belum berubah, dan prediksi 6,25% untuk Desember masih ekspektasi pasar, bukan keputusan.</li><li>Danantara 20+ proyek Rp225 triliun: angka portofolio tetap, delta hanya target realisasi investasi privat Rp69 triliun pada 2026.</li><li>PLTS 100 GW: percepatan tender masih berjalan, dan bankability tetap bergantung pada kontrak, bukan pada target kapasitas.</li></ul></div>
+
+<h2 class="sec-kicker" id="sec-1">Executive Pulse<span class="spacer"></span></h2>
+<p>Tiga model frontier dirilis dalam 14 hari, dan satu model frontier tidak dapat diakses selama 19 hari. Dua fakta itu cukup untuk memindahkan ujian AI dari pemilihan model ke operating model. Perusahaan yang memakai agent di workflow produksi kini menghadapi biaya evaluasi ulang yang berulang, kebutuhan fallback routing yang teruji, dan bottleneck review yang tumbuh ketika coding agent menghasilkan lebih banyak kode. BI-Rate 6,00% menambah tekanan karena biaya per transaksi otomasi tidak lagi hanya ditentukan oleh penghematan tenaga kerja. Namun lead hari ini bukan suku bunga, melainkan kontrol eksekusi. Direksi perlu memutuskan siapa yang berwenang menghentikan satu model, berapa lama evaluasi ulang boleh berjalan, dan bagaimana fallback diuji dengan data produksi. Tanpa itu, kecepatan rilis model menjadi risiko operasional, bukan keunggulan.</p>
+
+<h2 class="sec-kicker" id="sec-2">Three Things That Changed<span class="spacer"></span></h2>
+<article class="item" id="item-1"><div class="item-head"><span class="item-num">1</span><h3>Tiga rilis frontier dalam 14 hari memindahkan beban dari seleksi model ke evaluation harness</h3></div><div class="meta"><span class="chip">OPERASI &amp; AI</span><span class="chip">GLOBAL</span><span class="chip sig-shift">MATERIAL SHIFT</span><span class="chip date">3 DES 2026</span></div><p class="btl"><b>Bottom Line</b> Kecepatan rilis membuat model menjadi komponen yang dapat diganti, tetapi organisasi belum memiliki evaluation harness yang repeatable, sehingga setiap rilis memicu uji ulang manual dan menunda keputusan produksi.</p><div class="field"><span class="fk">Delta hari ini</span><p>Materi riset mencatat GPT-5.6, Grok 4.5, dan Gemini 3.5 Pro dirilis dalam 14 hari. Ini berbeda dari edisi 26 November yang fokus pada klausul kontrak; delta hari ini adalah beban evaluasi yang jatuh ke tim engineering dan risk.</p></div><div class="field"><span class="fk">FACT</span><p><span class="ev-fact">FACT</span> Tiga rilis frontier terjadi dalam 14 hari, termasuk GPT-5.6, Grok 4.5, dan Gemini 3.5 Pro.</p></div><div class="field"><span class="fk">INFERENCE</span><p><span class="ev-inf">INFERENCE</span> Tanpa evaluation harness, biaya evaluasi ulang per rilis meningkat dan waktu ke produksi melar karena tim yang sama menguji ulang secara manual.</p></div><div class="field"><span class="fk">Implikasi keputusan</span><p>CTO/CIO perlu menetapkan evaluation harness sebagai infrastruktur wajib sebelum memperluas agent ke workflow yang menyentuh systems of record, dengan test case yang mewakili data produksi.</p></div><div class="field"><span class="fk">Pemenang / pecundang / asumsi yang pecah</span><p>Pemenang: vendor evaluation tooling dan model routing yang menyediakan perbandingan versioned. Pecundang: tim engineering yang mengandalkan uji manual. Asumsi yang pecah: satu model cukup untuk 12 bulan.</p></div><div class="field"><span class="fk">Relevansi</span><p>Perbankan, telco, dan perusahaan dengan workflow dokumen tinggi paling terpapar karena volume evaluasi dan kebutuhan audit trail.</p></div><div class="field"><span class="fk">Action</span><p>Owner: CTO/CIO. Horizon: 30 hari. Outcome: evaluation harness dengan 20 test case produksi dan model card internal. Escalation trigger: rilis model baru yang mengubah output lebih dari 5 persen pada workflow produksi.</p></div></article>
+
+<article class="item" id="item-2"><div class="item-head"><span class="item-num">2</span><h3>Gangguan akses satu model selama 19 hari memindahkan continuity dari SLA ke exit plan</h3></div><div class="meta"><span class="chip">VENDOR &amp; CONTINUITY</span><span class="chip">GLOBAL</span><span class="chip sig-action">ACTION REQUIRED</span><span class="chip date">3 DES 2026</span></div><p class="btl"><b>Bottom Line</b> Uptime SLA tidak menjamin akses ketika model atau penyedia mengalami gangguan panjang; perusahaan membutuhkan fallback routing dan exit plan yang diuji, bukan hanya klausul kontrak.</p><div class="field"><span class="fk">Delta hari ini</span><p>Catatan industri menyebut satu model frontier tidak dapat diakses selama 19 hari. Edisi 26 November membahas klausul kontrak; delta hari ini adalah bukti bahwa gangguan operasional dapat melebihi jendela SLA.</p></div><div class="field"><span class="fk">FACT</span><p><span class="ev-fact">FACT</span> Satu model frontier tidak dapat diakses selama 19 hari menurut catatan industri.</p></div><div class="field"><span class="fk">INFERENCE</span><p><span class="ev-inf">INFERENCE</span> Workflow yang bergantung pada satu model akan berhenti atau menurun kualitasnya, dan biaya manual fallback tidak dianggarkan.</p></div><div class="field"><span class="fk">Implikasi keputusan</span><p>CRO dan CTO perlu menguji fallback routing dengan data produksi, menetapkan ambang eskalasi 72 jam, dan menyiapkan exit plan dengan biaya transisi.</p></div><div class="field"><span class="fk">Pemenang / pecundang / asumsi yang pecah</span><p>Pemenang: penyedia multi-model routing dan open-weight model. Pecundang: vendor tunggal dengan lock-in. Asumsi yang pecah: SLA 99,9 persen cukup untuk continuity.</p></div><div class="field"><span class="fk">Relevansi</span><p>Sektor yang memakai agent untuk layanan pelanggan, fraud detection, dan proses kredit paling terpapar karena downtime langsung terasa ke nasabah.</p></div><div class="field"><span class="fk">Action</span><p>Owner: CRO bersama CTO. Horizon: 60 hari. Outcome: fallback routing teruji dan exit plan dengan biaya transisi. Escalation trigger: gangguan akses lebih dari 72 jam atau penurunan kualitas output di atas 10 persen.</p></div></article>
+
+<article class="item" id="item-3"><div class="item-head"><span class="item-num">3</span><h3>AI coding agent memindahkan bottleneck dari penulisan ke review dan pengujian</h3></div><div class="meta"><span class="chip">OPERATING MODEL</span><span class="chip">INDONESIA</span><span class="chip sig-signal">EMERGING SIGNAL</span><span class="chip date">3 DES 2026</span></div><p class="btl"><b>Bottom Line</b> Coding agent meningkatkan volume kode yang dihasilkan, tetapi throughput delivery tidak otomatis naik karena review dan pengujian menjadi bottleneck baru.</p><div class="field"><span class="fk">Delta hari ini</span><p>Materi riset menyebut AI coding agents sebagai kategori yang tumbuh. Edisi sebelumnya belum membahas pergeseran bottleneck ke review.</p></div><div class="field"><span class="fk">FACT</span><p><span class="ev-fact">FACT</span> AI coding agents tumbuh sebagai kategori tools pada 2026.</p></div><div class="field"><span class="fk">INFERENCE</span><p><span class="ev-inf">INFERENCE</span> Tanpa kapasitas review yang memadai, kode yang dihasilkan agent menambah technical debt dan risiko keamanan.</p></div><div class="field"><span class="fk">Implikasi keputusan</span><p>CTO perlu mengubah operating model engineering: rasio reviewer terhadap agent, standar pengujian, dan definisi done.</p></div><div class="field"><span class="fk">Pemenang / pecundang / asumsi yang pecah</span><p>Pemenang: organisasi dengan disiplin code review dan test automation. Pecundang: tim yang mengukur produktivitas dari jumlah baris kode. Asumsi yang pecah: agent coding otomatis menurunkan biaya delivery.</p></div><div class="field"><span class="fk">Relevansi</span><p>Perusahaan teknologi, bank digital, dan unit IT BUMN yang mengelola aplikasi inti.</p></div><div class="field"><span class="fk">Action</span><p>Owner: CTO/CIO. Horizon: 90 hari. Outcome: rasio reviewer 1:4, test coverage tidak turun, dan metrik throughput berbasis lead time. Escalation trigger: defect escape rate naik 20 persen atau review backlog lebih dari 5 hari.</p></div></article>
+
+<h2 class="sec-kicker" id="sec-3">Watchlist 5 Baris<span class="spacer"></span></h2>
+<div class="table-wrap"><table><thead><tr><th>Isu</th><th>Sinyal</th><th>Dampak</th><th>Horizon</th><th>Owner</th></tr></thead><tbody><tr><td>BI-Rate Desember 2026</td><td>Prediksi kenaikan 25 bps ke 6,25%</td><td>Biaya per transaksi otomasi bergeser</td><td>30 hari</td><td>CFO</td></tr><tr><td>Danantara realisasi investasi privat</td><td>Target Rp69 triliun pada 2026</td><td>Pipeline dan gate investasi</td><td>60 hari</td><td>Chief Strategy</td></tr><tr><td>Tender PLTS Mentari Nusantara II</td><td>Kapasitas 1,9 GW</td><td>Workflow pengadaan dan bankability</td><td>90 hari</td><td>COO</td></tr><tr><td>Inflasi IHK November 2026</td><td>Tetap dalam sasaran 2,5 sampai 3,5 persen</td><td>Ruang suku bunga</td><td>30 hari</td><td>CFO</td></tr><tr><td>Fed minutes Desember</td><td>Mayoritas peserta ekspektasi kenaikan</td><td>Biaya dolar dan hedging</td><td>30 hari</td><td>Treasury</td></tr></tbody></table></div>
+
+<h2 class="sec-kicker" id="sec-4">Leadership Posture<span class="spacer"></span></h2>
+<div class="field"><span class="fk">ACT</span><p>CTO/CIO menetapkan evaluation harness dan fallback routing dalam 30 sampai 60 hari, karena model yang berganti cepat tidak boleh mengubah output produksi tanpa uji ulang.</p></div>
+<div class="field"><span class="fk">PREPARE</span><p>CRO menyiapkan exit plan dan ambang eskalasi 72 jam untuk gangguan akses model, dengan biaya transisi yang dihitung.</p></div>
+<div class="field"><span class="fk">MONITOR</span><p>CFO memantau BI-Rate 6,00% dan prediksi 6,25% untuk Desember, karena biaya per transaksi otomasi bergeser.</p></div>
+<div class="field"><span class="fk">CHALLENGE</span><p>Direksi menantang asumsi bahwa satu model cukup untuk 12 bulan dan bahwa SLA 99,9 persen menjamin continuity.</p></div>
+
+<h2 class="sec-kicker" id="sec-5">Executive Heat Map<span class="spacer"></span></h2>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Impact</th><th>Urgency</th><th>Owner</th><th>Horizon</th></tr></thead><tbody><tr><td>Tiga rilis frontier dalam 14 hari</td><td>Biaya evaluasi ulang naik</td><td class="lvl-vh">Very High</td><td>CTO/CIO</td><td>30 hari</td></tr><tr><td>Gangguan akses model 19 hari</td><td>Continuity risk</td><td class="lvl-h">High</td><td>CRO</td><td>60 hari</td></tr><tr><td>AI coding agent</td><td>Bottleneck review</td><td class="lvl-m">Medium</td><td>CTO</td><td>90 hari</td></tr><tr><td>BI-Rate 6,00% dan prediksi 6,25%</td><td>Biaya per transaksi</td><td class="lvl-m">Medium</td><td>CFO</td><td>30 hari</td></tr><tr><td>Danantara Rp225 triliun</td><td>Gate investasi</td><td class="lvl-m">Medium</td><td>Chief Strategy</td><td>60 hari</td></tr></tbody></table></div>
+
+<h2 class="sec-kicker" id="sec-6">Execution/AI Box<span class="spacer"></span></h2>
+<p>Perubahan operating model yang paling mendesak bukan pembelian model baru, melainkan pemisahan antara eksperimen dan workflow produksi. Tiga rilis frontier dalam 14 hari membuat setiap workflow produksi membutuhkan versi model yang terkunci, evaluation harness yang repeatable, dan jalur persetujuan yang jelas ketika model diganti. Tanpa pemisahan itu, tim engineering akan menghabiskan kapasitas untuk uji ulang manual dan review yang tidak terencana.</p>
+<p>AI workflow yang menyentuh systems of record memerlukan kontrol otorisasi yang lebih ketat daripada chatbot. Agent yang menulis ke sistem kredit, procurement, atau ticketing harus memiliki logging yang dapat diaudit, batas nilai transaksi, dan mekanisme rollback. Vendor dependency juga bergeser: kontrak perlu memuat exit clause, portabilitas data, dan kewajiban penyedia untuk memberi notifikasi perubahan model sebelum berlaku.</p>
+<p>Capability gap yang muncul ada di lini kedua. Tim risk, audit, dan compliance belum tentu memiliki keterampilan membaca agent trace, mengevaluasi output model, dan menguji fallback. Kontrol eksekusi 30 sampai 90 hari harus mencakup pelatihan trace review, penetapan reviewer independen, dan metrik yang mengukur kualitas output, bukan hanya kecepatan.</p>
+<p>Untuk 30 hari pertama, fokuskan pada evaluation harness dan inventaris workflow yang memakai agent. Untuk 60 hari berikutnya, uji fallback routing dan exit plan dengan data produksi. Untuk 90 hari, ubah operating model engineering agar review dan pengujian menjadi bagian dari definisi done, bukan aktivitas setelah kode dihasilkan.</p>
+<div class="table-wrap"><table><thead><tr><th>Fase</th><th>Fokus</th><th>Owner</th><th>Outcome</th><th>Gate</th></tr></thead><tbody><tr><td>Hari 0 sampai 30</td><td>Evaluation harness dan inventaris workflow</td><td>CTO/CIO</td><td>Model card internal dan daftar workflow</td><td>Direksi menyetujui ambang risiko</td></tr><tr><td>Hari 31 sampai 60</td><td>Fallback routing dan exit plan</td><td>CRO dan CTO</td><td>Uji fallback dengan data produksi</td><td>Audit internal mereview log</td></tr><tr><td>Hari 61 sampai 90</td><td>Operating model engineering</td><td>CTO dan CHRO</td><td>Rasio reviewer dan metrik lead time</td><td>Review backlog di bawah 5 hari</td></tr></tbody></table></div>
+
+<footer class="foot"><p>LeaderBrief.id edisi Kamis, 3 Desember 2026. Disusun dari materi riset yang disediakan runner. Angka dan jabatan perlu verifikasi sebelum dikutip dalam keputusan formal.</p></footer>
+</div>
+<aside class="aside"><div class="box"><div class="k">Edisi</div><p><strong>Kamis, 3 Desember 2026</strong></p><p>Terbit setiap hari kerja pukul 05:30 WIB.</p></div><div class="box"><div class="k">Boardroom rail</div><ul><li><strong>Pertanyaan dewan:</strong> keputusan apa yang harus dipercepat, ditunda, atau diuji ulang?</li><li><strong>Aksi minggu ini:</strong> minta owner, horizon, dan trigger eskalasi untuk sinyal utama.</li><li><strong>Jendela risiko:</strong> pantau dampak 7-30 hari terhadap modal, izin, offtake, dan reputasi.</li></ul></div><div class="box"><div class="k">Audit</div><p>AI-assisted, source-verified, editorially accountable.</p><p>Setiap edisi melewati quality review internal sebelum publikasi.</p></div><div class="box"><div class="k">Navigasi</div><p><a href="../briefs/">Lihat arsip edisi</a></p><p><a href="../premium.html">Paket premium</a></p><p><a href="../methodology.html">Metodologi</a></p><p><a href="../">Beranda LeaderBrief.id</a></p></div></aside>
+</div>
+</body>
+</html>

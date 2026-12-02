@@ -507,5 +507,13 @@
     "teaser": "Danantara memegang saham BUMN dan mengelola dana QIA, Future Fund, serta CIC sekaligus, sehingga harga transaksi pihak berelasi harus ditetapkan sebelum injeksi ekuitas berikutnya.",
     "headline": "Edisi ini berhenti memetakan siapa memegang hak suara setelah empat manajer investasi berpindah ke DAM dan menguji apa yang terjadi ketika uang mitra asing masuk ke BUMN yang sahamnya dipegang oleh lembaga yang juga mengelola dana tersebut.",
     "file": "2026-12-01.html"
+  },
+  "2026-12-03": {
+    "date": "2026-12-03",
+    "title": "Kamis, 3 Desember 2026 - Operasi &amp; AI",
+    "dek": "Edisi ini berhenti menilai kecanggihan model dan menetapkan operating model yang tahan terhadap tiga rilis frontier dalam 14 hari serta satu model yang tidak dapat diakses selama 19 hari.",
+    "teaser": "Direksi perlu menetapkan evaluation harness, fallback routing, dan exit plan sebelum memperluas AI agent ke workflow produksi.",
+    "headline": "Edisi ini berhenti menilai kecanggihan model dan menetapkan operating model yang tahan terhadap tiga rilis frontier dalam 14 hari serta satu model yang tidak dapat diakses selama 19 hari.",
+    "file": "2026-12-03.html"
   }
 }
