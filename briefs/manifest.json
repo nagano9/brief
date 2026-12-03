@@ -515,5 +515,13 @@
     "teaser": "Direksi perlu menetapkan evaluation harness, fallback routing, dan exit plan sebelum memperluas AI agent ke workflow produksi.",
     "headline": "Edisi ini berhenti menilai kecanggihan model dan menetapkan operating model yang tahan terhadap tiga rilis frontier dalam 14 hari serta satu model yang tidak dapat diakses selama 19 hari.",
     "file": "2026-12-03.html"
+  },
+  "2026-12-04": {
+    "date": "2026-12-04",
+    "title": "Jumat, 4 Desember 2026 - Sintesis Minggu",
+    "dek": "Edisi ini berhenti menjumlah berita pekan dan mempertemukan empat angka penyebut yang selama ini berjalan sendiri-sendiri, karena keputusan 2027 akan ditentukan oleh penyebut mana yang disepakati, bukan oleh besarnya komitmen yang diumumkan.",
+    "teaser": "Empat agenda pekan ini memakai angka penyebut yang berbeda, dan Board harus menetapkan satu tabel penyebut resmi sebelum rapat anggaran 2027 dibuka.",
+    "headline": "Edisi ini berhenti menjumlah berita pekan dan mempertemukan empat angka penyebut yang selama ini berjalan sendiri-sendiri, karena keputusan 2027 akan ditentukan oleh penyebut mana yang disepakati, bukan oleh besarnya komitmen yang diumumkan.",
+    "file": "2026-12-04.html"
   }
 }
